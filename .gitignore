@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+logs/
+models/
+*.log
+*.jsonl
+.env
+.DS_Store
+Thumbs.db
+빠른판/시험결과/*
+!빠른판/시험결과/.gitkeep

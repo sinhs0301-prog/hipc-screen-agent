@@ -1,0 +1,23 @@
+hipc-screen-agent
+Copyright (c) 2026 하이라이프PC / 신상범 (HIGHLIFE PC / Sangbeom Shin)
+
+Inspired by Freefall (MIT License) — https://github.com/walidboulanouar/freefall
+
+Ideas taken from Freefall (re-implemented in Python for this project, no code copied):
+
+- Change-gated screen streaming: only frames that differ from the previous one are
+  queued, with a low-rate heartbeat frame so a static screen is still observed.
+- Observation clock: each frame carries the age of the screenshot at the moment the
+  model sees it (reported as "관찰_ms" in the step log).
+- Numbered element table: buttons, tabs and text fields are listed to the model as
+  "#1 button 'Save' (320,180)" in the coordinate space of the image the model sees,
+  and the element is re-checked right before the click (stale-target guard).
+- Region inspect: crop a rectangle of the real-resolution screenshot, upscale it,
+  and prepend it to the next screenshot so small text becomes readable.
+- Background (non-pointer) mode: drive a window through window messages / UI Automation
+  instead of moving the mouse.
+- Instant commands: a fast path that runs common actions (scroll, tab, zoom, back,
+  copy/paste, open URL, key combos...) without calling the model at all.
+
+All implementation code in this repository is original to the hipc-screen-agent project
+unless stated otherwise. Third-party Python packages keep their own licenses.
